@@ -2186,9 +2186,18 @@ Simulador||18459|Multifuncional Fanem|FANEM`;
 
     async function initCloudConnection() {
       try {
+        // Configuração oficial do Firebase da Ferramentaria (gravada no arquivo para TODOS os dispositivos)
+        const EMBEDDED_FIREBASE_CONFIG = {
+          apiKey: "AIzaSyD-HORtwHv8A3PdJ7nc8m_0mH-mLIaHHaM",
+          authDomain: "ferramentaria-58979.firebaseapp.com",
+          projectId: "ferramentaria-58979",
+          storageBucket: "ferramentaria-58979.firebasestorage.app",
+          messagingSenderId: "1056473373804",
+          appId: "1:1056473373804:web:aa881f58ed6c0eb3af8c49"
+        };
         let rawConfig = typeof __firebase_config !== 'undefined' ? __firebase_config : null;
         if (!rawConfig) {
-          rawConfig = localStorage.getItem(STORAGE_KEYS.CUSTOM_FIREBASE);
+          rawConfig = EMBEDDED_FIREBASE_CONFIG;
         }
         if (!rawConfig) {
           updateSyncBadgeUI(false);
